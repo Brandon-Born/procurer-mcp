@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 /**
- * Daily Federal Capture Agent — Starter Example for GovBidMatrix Procurer
+ * Daily Multi-Country Capture Agent — Starter Example for GovBidMatrix Procurer
  *
  * Usage:
- *   node examples/daily-capture-agent.mjs [NAICS]
+ *   node examples/daily-capture-agent.mjs [NAICS] [COUNTRY]
+ *
+ *   NAICS   — 6-digit NAICS code (default: 541512)
+ *   COUNTRY — ALL (US/CA/GB/AU), US, CA, GB, or AU (default: ALL)
  *
  * If PROCURER_API_KEY is unset, automatically claims a free $0.25 trial key
  * from POST https://api.govbidmatrix.com/v1/keys/trial (1 per IP / 30 days).
@@ -11,6 +14,7 @@
 
 const BASE_URL = (process.env.PROCURER_API_URL || 'https://api.govbidmatrix.com').replace(/\/$/, '');
 const naics = process.argv[2] || '541512';
+const country = (process.argv[3] || 'ALL').toUpperCase();
 
 async function resolveApiKey() {
   if (process.env.PROCURER_API_KEY) {
@@ -47,18 +51,20 @@ async function apiGet(path, apiKey) {
 
 async function main() {
   const apiKey = await resolveApiKey();
-  console.log(`\n1. Running $0.005 SAM.gov triage for NAICS ${naics}...`);
-  const { payload: triage, remaining } = await apiGet(
-    `/v1/triage?country=US&naics=${encodeURIComponent(naics)}&limit=5`,
-    apiKey,
-  );
+  const params = new URLSearchParams({ naics, limit: '5' });
+  if (country !== 'ALL') {
+    params.set('country', country);
+  }
+  const scopeLabel = country === 'ALL' ? 'US/CA/GB/AU' : country;
+  console.log(`\n1. Running $0.005 procurement triage (${scopeLabel}, NAICS ${naics})...`);
+  const { payload: triage, remaining } = await apiGet(`/v1/triage?${params.toString()}`, apiKey);
 
   const items = triage.data.items || [];
   console.log(`Found ${items.length} opportunities (total matching: ${triage.data.total_estimate}, credits left: $${remaining}):\n`);
 
   for (const item of items) {
     console.log(
-      `- [${item.solicitation_number || item.id}] ${item.title}\n` +
+      `- [${item.country_code} | ${item.source_system}] [${item.solicitation_number || item.id}] ${item.title}\n` +
         `  Buyer: ${item.buyer_name} | Deadline: ${item.submission_deadline || 'TBD'} | ` +
         `Signals: shred=${item.signals.has_shred}, incumbent=${item.signals.has_incumbent}, diff=${item.signals.has_amendment_diff}`,
     );
@@ -66,14 +72,18 @@ async function main() {
 
   const candidate = items.find((i) => i.signals.has_incumbent) || items[0];
   if (candidate && candidate.signals.has_incumbent) {
-    console.log(`\n2. Pulling $0.15 USAspending incumbent intel for ${candidate.id}...`);
+    console.log(`\n2. Pulling $0.15 incumbent intel for ${candidate.id}...`);
     const { payload: intel, remaining: rem2 } = await apiGet(
       `/v1/intel/${encodeURIComponent(candidate.id)}`,
       apiKey,
     );
+    const incumbents = (intel.data.incumbents || [])
+      .map((x) => x.entity_name)
+      .filter(Boolean)
+      .join(', ');
     console.log(
       `Likely recompete: ${intel.data.is_likely_recompete} (confidence ${intel.data.recompete_confidence}), ` +
-        `incumbents: ${(intel.data.incumbents || []).map((x) => x.vendor_name).join(', ') || 'none'}, ` +
+        `incumbents: ${incumbents || 'none'}, ` +
         `credits left: $${rem2}`,
     );
   }

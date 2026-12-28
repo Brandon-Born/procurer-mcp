@@ -2,6 +2,7 @@
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.govbidmatrix%2Fprocurer-12233d)](https://registry.modelcontextprotocol.io/v0.1/servers?search=govbidmatrix)
 [![Is Agentic 100/100](https://img.shields.io/badge/Is%20Agentic-100%2F100-1d6644)](https://is-agentic.com/scan/api.govbidmatrix.com)
+[![Glama MCP Server Score](https://glama.ai/mcp/servers/Brandon-Born/procurer-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Brandon-Born/procurer-mcp)
 
 Agent-first, pay-per-call **US, Canada, UK & Australia government procurement intelligence** MCP server, OpenAPI 3.1 REST API, and Agent Skill built on **OCDS 1.1** and **`pgvector`** semantic search (**SAM.gov**, **CanadaBuys**, **Find a Tender / Contracts Finder**, and **AusTender**).
 
@@ -23,10 +24,12 @@ curl -sS -X POST https://api.govbidmatrix.com/v1/keys/trial \
   -d '{"agent_name":"my-agent"}'
 ```
 
-Or run the included zero-dependency capture agent starter script:
+Or run the included zero-dependency 4-country capture agent starter script:
 
 ```bash
-node examples/daily-capture-agent.mjs 541512
+node examples/daily-capture-agent.mjs 541512 ALL
+# Or filter to a single country (US, CA, GB, AU):
+node examples/daily-capture-agent.mjs 541512 US
 ```
 
 ---
@@ -86,6 +89,20 @@ Discovery (`initialize`, `tools/list`, `/health`, `/v1/pricing`, `/openapi.json`
 ```bash
 npx skills add Brandon-Born/procurer-mcp
 ```
+
+---
+
+## Inspect & Test Online on Glama
+
+GovBidMatrix Procurer is indexed and rated **A** on Glama. You can inspect tool schemas, review security checks, and test live MCP requests online:
+
+<a href="https://glama.ai/mcp/servers/Brandon-Born/procurer-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/Brandon-Born/procurer-mcp/badges/score.svg" alt="GovBidMatrix Procurer MCP server" />
+</a>
+
+- **Glama MCP Server:** https://glama.ai/mcp/servers/Brandon-Born/procurer-mcp
+- **Glama Remote MCP Connector (`com.govbidmatrix/procurer`):** https://glama.ai/mcp/connectors/com.govbidmatrix/procurer
+- **Glama Online MCP Inspector:** https://glama.ai/mcp/inspector
 
 ---
 
