@@ -2,7 +2,7 @@
   "name": "procurer-mcp",
   "version": "0.1.1",
   "mcpName": "com.govbidmatrix/procurer",
-  "description": "GovBidMatrix Procurer MCP Server & CLI \u2014 pay-per-call US & Canada federal procurement intelligence (SAM.gov, CanadaBuys, OCDS 1.1 + pgvector).",
+  "description": "GovBidMatrix Procurer MCP Server & CLI \u2014 pay-per-call US, CA, UK & AU government procurement intelligence (OCDS 1.1 + pgvector).",
   "license": "MIT",
   "type": "module",
   "homepage": "https://api.govbidmatrix.com/mcp",
