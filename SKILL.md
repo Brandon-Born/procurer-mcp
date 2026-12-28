@@ -1,11 +1,11 @@
 ---
 name: procurer
-description: Query live U.S. federal procurement opportunities (SAM.gov), amendment diffs, pre-parsed Section L/M RFP compliance matrices, USAspending incumbent contractors, and pgvector attachment search via GovBidMatrix Procurer (https://api.govbidmatrix.com). Use whenever searching federal RFPs, evaluating bid/no-bid decisions, checking incumbent contractors, or building government contracting capture pipelines.
+description: Query live U.S. (SAM.gov + USAspending.gov) and Canadian (CanadaBuys + Contract History) federal procurement opportunities, amendment diffs, RFP compliance matrices, incumbent contractors, and pgvector attachment search via GovBidMatrix Procurer (https://api.govbidmatrix.com). Use whenever searching US/Canada RFPs, evaluating bid/no-bid decisions, checking incumbent contractors, or building government contracting capture pipelines.
 ---
 
-# GovBidMatrix Procurer — Federal Procurement Intelligence Skill
+# GovBidMatrix Procurer — US & Canada Federal Procurement Intelligence Skill
 
-Procurer (`https://api.govbidmatrix.com`) provides structured OCDS 1.1 federal procurement intelligence over **REST (OpenAPI 3.1)** and **Streamable HTTP MCP (`https://api.govbidmatrix.com/mcp`)**.
+Procurer (`https://api.govbidmatrix.com`) provides structured OCDS 1.1 U.S. and Canadian federal procurement intelligence over **REST (OpenAPI 3.1)** and **Streamable HTTP MCP (`https://api.govbidmatrix.com/mcp`)**.
 
 ## 1. Zero-Card Self-Onboarding (Instant \$0.25 Free Trial Key)
 
@@ -24,15 +24,15 @@ Use the returned `api_key` (`pk_live_...`) as `Authorization: Bearer <api_key>`.
 Always follow progressive disclosure — scan cheaply first, then unlock deep intelligence only for shortlisted `notice_id`s:
 
 1. **Triage (`GET /v1/triage` | MCP: `triage_opportunities` | \$0.005):**
-   Filter active SAM.gov notices by `naics`, `set_aside`, `country=US`, `has_incumbent=true`, or `deadline_after`. Inspect `signals.has_shred`, `signals.has_incumbent`, and `signals.has_amendment_diff`.
+   Filter active U.S. SAM.gov (`country=US`, `source_system=us_sam`) and Canadian CanadaBuys (`country=CA`, `source_system=ca_canadabuys`) notices by `naics`, `cpv`, `unspsc`, `set_aside` (`us:sdvosb`, `ca:psib`), `has_incumbent=true`, or `deadline_after`. Inspect `signals.has_shred`, `signals.has_incumbent`, and `signals.has_amendment_diff`.
 2. **Amendment Diff (`GET /v1/diff/{id}` | MCP: `get_amendment_diff` | \$0.02):**
    Check deadline shifts, added/modified solicitation PDFs, and semantic scope changes before committing proposal effort.
 3. **Semantic Attachment Search (`POST /v1/search/semantic` | MCP: `semantic_search_attachments` | \$0.02):**
-   Run `pgvector` semantic search across indexed RFP/SOW/PWS attachment passages with optional NAICS/set-aside filters.
+   Run `pgvector` semantic search across indexed RFP/SOW/PWS attachment passages with optional country (`US`/`CA`), NAICS/CPV, and set-aside filters.
 4. **Compliance Shred (`GET /v1/shred/{id}` | MCP: `get_shredded_compliance` | \$0.15):**
-   Retrieve pre-parsed Section L/M hard gates (clearances, CMMC/FedRAMP/ISO), evaluation criteria, volume page limits, and compliance matrix rows with document/page citations.
+   Retrieve pre-parsed hard gates (US clearances/CMMC/FedRAMP, Canadian Protected B/Reliability Status/DSC/PBMM), evaluation criteria, volume page limits, and compliance matrix rows with document/page citations.
 5. **Incumbent & Recompete Intel (`GET /v1/intel/{id}` | MCP: `get_incumbent_intel` | \$0.15):**
-   Retrieve pre-joined USAspending prior awards, incumbent contractors, obligated spend history, and agency buying patterns.
+   Retrieve pre-joined USAspending.gov (US) or CanadaBuys Contract History (CA) prior awards, incumbent contractors, obligated spend history, and agency buying patterns.
 
 ## 3. Connect via MCP
 

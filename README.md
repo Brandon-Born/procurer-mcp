@@ -3,7 +3,7 @@
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.govbidmatrix%2Fprocurer-12233d)](https://registry.modelcontextprotocol.io/v0.1/servers?search=govbidmatrix)
 [![Is Agentic 100/100](https://img.shields.io/badge/Is%20Agentic-100%2F100-1d6644)](https://is-agentic.com/scan/api.govbidmatrix.com)
 
-Agent-first, pay-per-call **U.S. federal procurement intelligence** MCP server, OpenAPI 3.1 REST API, and Agent Skill built on **OCDS 1.1** and **`pgvector`** semantic search.
+Agent-first, pay-per-call **U.S. & Canada federal procurement intelligence** MCP server, OpenAPI 3.1 REST API, and Agent Skill built on **OCDS 1.1** and **`pgvector`** semantic search (**SAM.gov + USAspending.gov** and **CanadaBuys + federal Contract History**).
 
 - **Live API & Developer Portal:** https://api.govbidmatrix.com
 - **Remote Streamable HTTP MCP:** `https://api.govbidmatrix.com/mcp`
@@ -37,11 +37,11 @@ Discovery (`initialize`, `tools/list`, `/health`, `/v1/pricing`, `/openapi.json`
 
 | REST Endpoint | MCP Tool | Price (USD) | What It Returns |
 | --- | --- | --- | --- |
-| `GET /v1/triage` | `triage_opportunities` | **\$0.005** | Compact SAM.gov triage scan (NAICS, set-aside, deadlines, signals) |
+| `GET /v1/triage` | `triage_opportunities` | **\$0.005** | Compact SAM.gov (`US`) & CanadaBuys (`CA`) triage scan (NAICS/CPV/UNSPSC, set-aside, deadlines, signals) |
 | `GET /v1/diff/{id}` | `get_amendment_diff` | **\$0.02** | Pre-computed structural & semantic solicitation amendment diff |
 | `POST /v1/search/semantic` | `semantic_search_attachments` | **\$0.02** | `pgvector` semantic search over indexed RFP PDF attachment passages |
-| `GET /v1/shred/{id}` | `get_shredded_compliance` | **\$0.15** | Pre-parsed Section L/M hard gates, evaluation criteria & compliance matrix |
-| `GET /v1/intel/{id}` | `get_incumbent_intel` | **\$0.15** | Pre-joined USAspending incumbent contractors & recompete signals |
+| `GET /v1/shred/{id}` | `get_shredded_compliance` | **\$0.15** | Pre-parsed hard gates (US & Canadian clearances), evaluation criteria & compliance matrix |
+| `GET /v1/intel/{id}` | `get_incumbent_intel` | **\$0.15** | Pre-joined USAspending.gov (US) & CanadaBuys Contract History (CA) incumbent contractors & recompete signals |
 
 ### Free Key Introspection & Push Webhooks
 

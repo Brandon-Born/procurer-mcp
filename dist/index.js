@@ -42,7 +42,7 @@ var PRICING_CATALOG = {
     priceUsd: 0.15,
     priceUsdString: "$0.15",
     priceMicros: 15e4,
-    summary: "Pre-joined USAspending/award incumbent history, obligated spend timeline, agency buying patterns, and recompete signals."
+    summary: "Pre-joined historical award & incumbent intelligence (USAspending.gov for US, CanadaBuys Contract History for CA), obligated spend timeline, agency buying patterns, and recompete signals."
   },
   search: {
     id: "search",
@@ -469,14 +469,14 @@ function createProcurerMcpServer(backend) {
       title: "Triage Procurement Opportunities ($0.005/call)",
       description: `[Cost: ${PRICING_CATALOG.triage.priceUsdString}/call] Scan active government tenders cheaply before drilling down. Returns canonical notice IDs, NAICS/CPV/UNSPSC taxonomies, set-aside eligibility, deadlines, 1-sentence summaries, and has_incumbent/has_shred/has_amendment_diff flags.`,
       inputSchema: {
-        country: z8.string().length(2).optional().describe("ISO 3166-1 alpha-2 country code, e.g. US"),
+        country: z8.string().length(2).optional().describe("ISO 3166-1 alpha-2 country code, e.g. US or CA"),
         source_system: SourceSystemSchema.optional().describe(
-          "Source portal filter, e.g. us_sam"
+          "Source portal filter, e.g. us_sam or ca_canadabuys"
         ),
         naics: z8.array(z8.string()).optional().describe('Filter by NAICS codes, e.g. ["541512"]'),
         cpv: z8.array(z8.string()).optional().describe("Filter by EU/global CPV codes"),
         unspsc: z8.array(z8.string()).optional().describe("Filter by UNSPSC codes"),
-        set_aside: z8.array(z8.string()).optional().describe('Normalized set-aside codes, e.g. ["us:sdvosb", "us:8a"]'),
+        set_aside: z8.array(z8.string()).optional().describe('Normalized set-aside codes, e.g. ["us:sdvosb", "us:8a", "ca:psib"]'),
         status: ProcurementStatusSchema.optional().describe(
           "OCDS tender status (default: active)"
         ),
@@ -558,7 +558,7 @@ function createProcurerMcpServer(backend) {
     PRICING_CATALOG.intel.mcpToolName,
     {
       title: "Get Incumbent & Recompete Intelligence ($0.15/call)",
-      description: `[Cost: ${PRICING_CATALOG.intel.priceUsdString}/call] Retrieve pre-joined USAspending/award incumbent contractors, obligated spend history, agency buying patterns (preferred vehicles, competitive rate, top vendors), and recompete signals.`,
+      description: `[Cost: ${PRICING_CATALOG.intel.priceUsdString}/call] Retrieve pre-joined USAspending.gov (US) or CanadaBuys Contract History (CA) incumbent contractors, obligated spend history, agency buying patterns (preferred vehicles, competitive rate, top vendors), and recompete signals.`,
       inputSchema: {
         notice_id: z8.string().min(1).describe("Canonical notice ID from triage or search")
       }
@@ -586,7 +586,7 @@ function createProcurerMcpServer(backend) {
       description: `[Cost: ${PRICING_CATALOG.search.priceUsdString}/call] Vector semantic search over parsed RFP/SOW/PWS attachment text (not just titles), with optional country, NAICS/CPV, set-aside, and deadline filters. Returns ranked excerpts with document/page citations.`,
       inputSchema: {
         query: z8.string().min(2).max(1e3).describe("Natural language technical/capability query"),
-        country_code: z8.string().length(2).optional(),
+        country_code: z8.string().length(2).optional().describe("ISO 3166-1 alpha-2 country code, e.g. US or CA"),
         naics: z8.array(z8.string()).optional(),
         cpv: z8.array(z8.string()).optional(),
         set_aside: z8.array(z8.string()).optional(),
