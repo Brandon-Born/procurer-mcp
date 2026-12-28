@@ -66,7 +66,15 @@ Always follow progressive disclosure — scan cheaply first, then unlock deep in
 }
 ```
 
-## 4. Upgrading After Trial Credits Run Out
+## 4. Key Introspection & Saved Watchlist Webhooks
+
+- **Check Key Balance & 24h Usage (Free):**
+  `GET https://api.govbidmatrix.com/v1/keys/me` with `Authorization: Bearer <api_key>` returns remaining micro-USD balance, trial/expiry status, active watch count, 24h usage summary, and `topup_checkout_url` without debiting credits.
+- **Subscribe to Push Webhooks (Free to Create; Billed Only on 2xx Delivery):**
+  - `POST /v1/watches` — register a `triage_filter` watch (**\$0.01/matched solicitation**) or a `notice_amendment` watch (**\$0.02/amendment diff**) to an HTTPS webhook URL. Returns a one-time `whsec_proc_...` signing secret (`X-Procurer-Signature: t=<unix_sec>,v1=<hmac_sha256_hex>`).
+  - `GET /v1/watches`, `POST /v1/watches/{id}/test` (free signed ping), and `DELETE /v1/watches/{id}`.
+
+## 5. Upgrading After Trial Credits Run Out
 
 When a paid call returns `HTTP 402`:
 - **Stripe Prepaid Credits (\$10–\$1,000):** `POST https://api.govbidmatrix.com/v1/keys/checkout` (`{"amount_usd": 25}`) or visit `https://api.govbidmatrix.com/developers`.

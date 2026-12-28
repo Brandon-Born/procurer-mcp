@@ -43,6 +43,11 @@ Discovery (`initialize`, `tools/list`, `/health`, `/v1/pricing`, `/openapi.json`
 | `GET /v1/shred/{id}` | `get_shredded_compliance` | **\$0.15** | Pre-parsed Section L/M hard gates, evaluation criteria & compliance matrix |
 | `GET /v1/intel/{id}` | `get_incumbent_intel` | **\$0.15** | Pre-joined USAspending incumbent contractors & recompete signals |
 
+### Free Key Introspection & Push Webhooks
+
+- **`GET /v1/keys/me` (Free):** Inspect your Bearer key's remaining balance, trial/expiry status, active watches, and 24h usage before running expensive queries.
+- **`POST /v1/watches`, `GET /v1/watches`, `DELETE /v1/watches/{id}`, `POST /v1/watches/{id}/test`:** Register HTTPS webhooks for new matching solicitations (**\$0.01/delivered match**) or notice amendments (**\$0.02/delivered diff**). All deliveries are HMAC-SHA256 signed (`X-Procurer-Signature`) and billed only on HTTP `2xx` acknowledgment.
+
 ---
 
 ## Connect to Your Agent or IDE
