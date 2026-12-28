@@ -1,0 +1,42 @@
+{
+  "name": "procurer-mcp",
+  "version": "0.1.1",
+  "mcpName": "com.govbidmatrix/procurer",
+  "description": "GovBidMatrix Procurer MCP Server & CLI \u2014 pay-per-call federal RFP & SAM.gov procurement intelligence (OCDS 1.1 + pgvector).",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://api.govbidmatrix.com/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Brandon-Born/procurer-mcp.git"
+  },
+  "bin": {
+    "procurer-mcp": "./dist/stdio-proxy.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "SKILL.md",
+    "server.json",
+    "examples"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "sam-gov",
+    "usaspending",
+    "federal-procurement",
+    "govcon",
+    "rfp",
+    "ocds",
+    "x402"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "^4.0.0"
+  }
+}

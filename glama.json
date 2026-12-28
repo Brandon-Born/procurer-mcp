@@ -1,0 +1,10 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "Brandon-Born"
+  ],
+  "name": "com.govbidmatrix/procurer",
+  "url": "https://api.govbidmatrix.com/mcp",
+  "homepage": "https://govbidmatrix.com",
+  "repository": "https://github.com/Brandon-Born/procurer-mcp"
+}

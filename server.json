@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.govbidmatrix/procurer",
+  "title": "Procurer \u2014 Government Procurement Intelligence",
+  "description": "Pay-per-call federal RFP & SAM.gov procurement intelligence MCP server (OCDS 1.1 + pgvector).",
+  "version": "0.1.0",
+  "websiteUrl": "https://govbidmatrix.com",
+  "repository": {
+    "url": "https://github.com/Brandon-Born/procurer-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.govbidmatrix.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional prepaid Bearer API key (`Bearer pk_live_...`). Omit to use x402 v2 Base Mainnet USDC per-call payment challenges.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

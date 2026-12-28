@@ -1,0 +1,13 @@
+# Smithery MCP Server Configuration
+# Remote Streamable HTTP endpoint: https://api.govbidmatrix.com/mcp
+startCommand:
+  type: http
+  url: https://api.govbidmatrix.com/mcp
+  configSchema:
+    type: object
+    properties:
+      procurerApiKey:
+        type: string
+        title: Procurer Prepaid Bearer API Key
+        description: Optional prepaid key (pk_live_...) from https://api.govbidmatrix.com/developers. Omit to use x402 v2 Base Mainnet USDC micropayments.
+    required: []
